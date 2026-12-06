@@ -1,0 +1,139 @@
+-- ============================================================================
+-- SHADY MEADOWS B&B - FROM DATA TO API (RESTFUL-BOOKER COMPARISON)
+-- Organized for .sql documentation with SQL verification queries, observed
+-- evidence, Restful-Booker reproduction status, and HTTP request/response
+-- examples preserved verbatim in comments.
+-- ============================================================================
+
+
+-- ----------------------------------------------------------------------------
+-- 1. Invalid / Inverted Date Range (checkout Earlier Than checkin)
+-- ----------------------------------------------------------------------------
+-- Can Restful-Booker create the same problem? Yes. Unlike strict UI/database date
+-- constraints (checkin <= checkout), POST /booking does not validate date
+-- order and saves the inverted range with 200 OK.
+--
+-- Request (POST https://restful-booker.herokuapp.com/booking):
+-- POST https://restful-booker.herokuapp.com/booking
+-- Content-Type: application/json
+-- Accept: application/json
+--
+-- {
+--    "firstname": "Jim",
+--    "lastname": "Brown",
+--    "totalprice": 111,
+--    "depositpaid": true,
+--    "bookingdates": {
+--        "checkin": "2026-12-20",
+--        "checkout": "2026-12-15"
+--     },
+--    "additionalneeds": "Breakfast"
+-- }
+--
+-- Response (200 OK):
+-- {
+--     "bookingid": 2510,
+--     "booking": {
+--         "firstname": "Jim",
+--         "lastname": "Brown",
+--         "totalprice": 111,
+--         "depositpaid": true,
+--         "bookingdates": {
+--             "checkin": "2026-12-20",
+--             "checkout": "2026-12-15"
+--         },
+--         "additionalneeds": "Breakfast"
+--     }
+-- }
+--
+-- Observed DB Evidence:
+-- id=3, room_id=2, guest_id=3, checkin=2026-03-05, checkout=2026-03-03,
+-- totalprice=8000, depositpaid=f, status=confirmed, created_at=2026-02-04 09:15:00
+SELECT *
+FROM bookings
+WHERE checkout < checkin;
+
+
+-- ----------------------------------------------------------------------------
+-- 2. Invalid / Negative Price (totalprice Set to -1)
+-- ----------------------------------------------------------------------------
+-- Can Restful-Booker create the same problem? Yes. Where a database check/constraint
+-- (e.g., totalprice > 0 or >= 0) or form validation should block
+-- negative prices, POST /booking accepts -1 with 200 OK (and coerces totalprice
+-- to null in the response).
+--
+-- Request (POST https://restful-booker.herokuapp.com/booking):
+-- POST https://restful-booker.herokuapp.com/booking
+-- Content-Type: application/json
+-- Accept: application/json
+--
+-- {
+--    "firstname": "Jim",
+--    "lastname": "Brown",
+--    "totalprice": -1,
+--    "depositpaid": true,
+--    "bookingdates": {
+--        "checkin": "2026-12-10",
+--        "checkout": "2026-12-15"
+--     },
+--    "additionalneeds": "Breakfast"
+-- }
+--
+-- Response (200 OK):
+-- {
+--     "bookingid": 2511,
+--     "booking": {
+--         "firstname": "Jim",
+--         "lastname": "Brown",
+--         "totalprice": null,
+--         "depositpaid": true,
+--         "bookingdates": {
+--             "checkin": "2026-12-10",
+--             "checkout": "2026-12-15"
+--         },
+--         "additionalneeds": "Breakfast"
+--     }
+-- }
+
+
+-- ----------------------------------------------------------------------------
+-- 3. Zero-Night Stay (checkout = checkin)
+-- ----------------------------------------------------------------------------
+-- Does Restful-Booker allow creating the same problem? Yes. POST /booking allows
+-- a 0-night booking where checkin and checkout are the exact same date (200 OK).
+--
+-- Request (POST https://restful-booker.herokuapp.com/booking):
+-- POST https://restful-booker.herokuapp.com/booking
+-- Content-Type: application/json
+-- Accept: application/json
+--
+-- {
+--    "firstname": "Jim",
+--    "lastname": "Brown",
+--    "totalprice": 111,
+--    "depositpaid": true,
+--    "bookingdates": {
+--        "checkin": "2026-12-15",
+--        "checkout": "2026-12-15"
+--     },
+--    "additionalneeds": "Breakfast"
+-- }
+--
+-- Response (200 OK):
+-- {
+--     "bookingid": 2512,
+--     "booking": {
+--         "firstname": "Jim",
+--         "lastname": "Brown",
+--         "totalprice": 111,
+--         "depositpaid": true,
+--         "bookingdates": {
+--             "checkin": "2026-12-15",
+--             "checkout": "2026-12-15"
+--         },
+--         "additionalneeds": "Breakfast"
+--     }
+-- }
+SELECT *
+FROM bookings
+WHERE checkout = checkin;
