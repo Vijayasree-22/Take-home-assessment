@@ -29,7 +29,7 @@ This assessment evaluates end-to-end Quality Assurance across **Shady Meadows B&
 
 ## Video Walkthrough / Recording
 
-* **Video Link:** `[Add your video recording URL here, e.g., https://drive.google.com/... or https://loom.com/...]` *(Replace placeholder with your uploaded recording link before final submission.)*
+* **Video Link:** `https://drive.google.com/file/d/1JcmiHLLQBebepLtLFud2ixdCEKbtcs6M/view?usp=drive_link`
 
 ## AI Assistance & Verification Note
 
