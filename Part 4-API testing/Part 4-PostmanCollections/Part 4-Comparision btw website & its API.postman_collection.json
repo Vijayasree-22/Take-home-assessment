@@ -1,0 +1,254 @@
+{
+  "info": {
+    "_postman_id": "5f276b63-93f4-4615-9794-17252749adf5",
+    "name": "Comparision btw website & its API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33923917",
+    "_collection_link": "https://go.postman.co/collection/33923917-5f276b63-93f4-4615-9794-17252749adf5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "website_API_Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "dnt",
+            "value": "1"
+          },
+          {
+            "key": "origin",
+            "value": "https://automationintesting.online"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://automationintesting.online/reservation/1?checkin=2026-12-06&checkout=2026-12-07"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Microsoft Edge\";v=\"158\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-origin"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 ^(Windows NT 10.0; Win64; x64^) AppleWebKit/537.36 ^(KHTML, like Gecko^) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+          },
+          {
+            "key": "Cookie",
+            "value": "token=GWypwAocUq4GERp7"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"roomid\": 2,\r\n    \"firstname\": \"Ginny\",\r\n    \"lastname\": \"mellow\",\r\n    \"depositpaid\": false,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-12-06\",\r\n        \"checkout\": \"2026-12-01\"\r\n    },\r\n    \"email\": \"ginqny@gmail.com\",\r\n    \"phone\": \"92312223182\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://automationintesting.online/ui-api/booking",
+          "protocol": "https",
+          "host": [
+            "automationintesting",
+            "online"
+          ],
+          "path": [
+            "ui-api",
+            "booking"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "website_API_Create booking",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "accept-language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              },
+              {
+                "key": "dnt",
+                "value": "1"
+              },
+              {
+                "key": "origin",
+                "value": "https://automationintesting.online"
+              },
+              {
+                "key": "priority",
+                "value": "u=1, i"
+              },
+              {
+                "key": "referer",
+                "value": "https://automationintesting.online/reservation/1?checkin=2026-12-06&checkout=2026-12-07"
+              },
+              {
+                "key": "sec-ch-ua",
+                "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Microsoft Edge\";v=\"158\""
+              },
+              {
+                "key": "sec-ch-ua-mobile",
+                "value": "?0"
+              },
+              {
+                "key": "sec-ch-ua-platform",
+                "value": "\"Windows\""
+              },
+              {
+                "key": "sec-fetch-dest",
+                "value": "empty"
+              },
+              {
+                "key": "sec-fetch-mode",
+                "value": "cors"
+              },
+              {
+                "key": "sec-fetch-site",
+                "value": "same-origin"
+              },
+              {
+                "key": "user-agent",
+                "value": "Mozilla/5.0 ^(Windows NT 10.0; Win64; x64^) AppleWebKit/537.36 ^(KHTML, like Gecko^) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+              },
+              {
+                "key": "Cookie",
+                "value": "token=GWypwAocUq4GERp7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"roomid\": 1,\r\n    \"firstname\": \"Ginny\",\r\n    \"lastname\": \"mellow\",\r\n    \"depositpaid\": false,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-12-06\",\r\n        \"checkout\": \"2026-12-07\"\r\n    },\r\n    \"email\": \"ginqny^@gmail.com\",\r\n    \"phone\": \"92312223123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/ui-api/booking",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "ui-api",
+                "booking"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sat, 05 Dec 2026 21:37:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "vary",
+              "value": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+            },
+            {
+              "key": "x-railway-request-id",
+              "value": "iCvDQuwHQJat0DIv55So4g"
+            },
+            {
+              "key": "x-railway-edge",
+              "value": "iad1"
+            },
+            {
+              "key": "x-hikari-trace",
+              "value": "iad1.trg5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "Report-To",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HjTEyQNVwTlbwftJU11Ip4zUUnFrXNDX8DkNcD56CdbixaoE3QK%2Fb%2Fgnbu0E%2FLZdZ9EOBZ4rPUk50ONNtiigtWiOPvj2cQdOEAXvi0ljMfXbTo2NgQ12KWX%2Bo43Ib%2BS7U8Qd%2FRfbZH2n0mbI7w%3D%3D\"}]}"
+            },
+            {
+              "key": "Nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a65631e5cbfdb9e3-IAD"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-06\",\n    \"checkout\": \"2026-12-07\"\n  },\n  \"bookingid\": 5,\n  \"depositpaid\": false,\n  \"firstname\": \"Ginny\",\n  \"lastname\": \"mellow\",\n  \"roomid\": 1\n}"
+        }
+      ]
+    }
+  ]
+}
